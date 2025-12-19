@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ show.title }} — TV Pitch</title>
+  <meta name="description" content="{{ show.logline }}" />
+  <link rel="stylesheet" href="/static/css/tv.css" />
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <img src="{{ assets.logo_square }}" alt="Logo"/>
+        <div>
+          <div class="name">{{ brand.name }}</div>
+          <div class="tag">{{ brand.tagline }}</div>
+        </div>
+      </div>
+      <div class="nav">
+        <a href="/" data-focus="1">Home</a>
+        <a href="/tv-pitch" data-focus="1">TV Pitch</a>
+        <a href="/press-kit" data-focus="1">Press Kit</a>
+      </div>
+      <a class="cta" href="{{ brand.primary_cta_url }}" data-focus="1">{{ brand.primary_cta_label }} <small>Apple</small></a>
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="hero-bg" style="background-image:url('{{ show.hero_image }}')"></div>
+    <div class="container hero-inner">
+      <div>
+        <div class="kicker">SERIES OVERVIEW</div>
+        <div class="h1">{{ show.title }}</div>
+        <div class="lede">{{ show.logline }}</div>
+
+        <div class="pills">
+          <div class="pill">{{ show.format.episodes }}</div>
+          <div class="pill">{{ show.format.release_cadence }}</div>
+          <div class="pill">{{ show.format.style }}</div>
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn primary" href="/tv-pitch" data-focus="1" data-initial-focus="1">TV Pitch One-Pager</a>
+          <a class="btn" href="/press-kit" data-focus="1">Press Kit</a>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="poster" style="background-image:url('{{ show.poster_image }}')"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Episode Library</h2>
+      <div class="row">
+        {% for ep in show.episodes %}
+        <div class="card">
+          <div class="card-media" style="background-image:url('{{ ep.art.hero }}')"></div>
+          <div class="card-body">
+            <div class="card-title">{{ ep.title }}</div>
+            <div class="card-meta">{{ ep.publish_date }} • {{ ep.runtime }}</div>
+            <div class="card-desc">{{ ep.summary }}</div>
+            <a href="/shows/{{ show.slug }}/episodes/{{ ep.slug }}" data-focus="1">Open Episode</a>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+
+      <div class="grid2">
+        <div class="box">
+          <h3>Audience</h3>
+          <ul>{% for a in show.audience %}<li>{{ a }}</li>{% endfor %}</ul>
+        </div>
+        <div class="box">
+          <h3>Value Proposition</h3>
+          <ul>{% for v in show.value_props %}<li>{{ v }}</li>{% endfor %}</ul>
+        </div>
+      </div>
+
+      <div class="footer">
+        <a href="/" data-focus="1">Back to Home</a>
+      </div>
+    </div>
+  </section>
+
+  <script src="/static/js/tv.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+services:
+  - name: podcast-tv-pitch
+    type: web
+    runtime: docker
+    plan: starter
+    healthCheckPath: /healthz

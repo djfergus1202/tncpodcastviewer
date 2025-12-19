@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ episode.title }} — Episode Pitch</title>
+  <meta name="description" content="{{ episode.summary }}" />
+  <meta property="og:title" content="{{ episode.title }}" />
+  <meta property="og:description" content="{{ episode.summary }}" />
+  <meta property="og:image" content="{{ episode.art.poster }}" />
+  <link rel="stylesheet" href="/static/css/tv.css" />
+  <script type="application/ld+json">{{ episode_jsonld | safe }}</script>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <img src="{{ assets.logo_square }}" alt="Logo"/>
+        <div>
+          <div class="name">{{ brand.name }}</div>
+          <div class="tag">{{ brand.tagline }}</div>
+        </div>
+      </div>
+      <div class="nav">
+        <a href="/" data-focus="1">Home</a>
+        <a href="/shows/{{ show.slug }}" data-focus="1">Show</a>
+        <a href="/tv-pitch" data-focus="1">TV Pitch</a>
+        <a href="/press-kit" data-focus="1">Press Kit</a>
+      </div>
+      <a class="cta" href="{{ episode.apple_url or brand.primary_cta_url }}" data-focus="1">Open on Apple <small>Podcasts</small></a>
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="hero-bg" style="background-image:url('{{ episode.art.hero }}')"></div>
+    <div class="container hero-inner">
+      <div>
+        <div class="kicker">EPISODE FEATURE</div>
+        <div class="h1">{{ episode.title }}</div>
+        <div class="lede">{{ episode.summary }}</div>
+
+        <div class="pills">
+          <div class="pill">{{ episode.publish_date }}</div>
+          <div class="pill">{{ episode.runtime }}</div>
+          <div class="pill">TV-segment-ready structure</div>
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn primary" href="{{ episode.apple_url or brand.primary_cta_url }}" data-focus="1" data-initial-focus="1">Listen on Apple Podcasts</a>
+          <a class="btn" href="/shows/{{ show.slug }}" data-focus="1">Back to Series</a>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="poster" style="background-image:url('{{ episode.art.poster }}')"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Guests</h2>
+      <div class="grid2">
+        <div class="box">
+          <h3>Guest Roster</h3>
+          <ul>
+            {% for g in episode.guests %}
+              <li><strong>{{ g.name }}</strong> — {{ g.role }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Key Topics</h3>
+          <ul>{% for t in episode.key_topics %}<li>{{ t }}</li>{% endfor %}</ul>
+        </div>
+      </div>
+
+      <h2>Pitch-Ready Highlights</h2>
+      <div class="row">
+        {% for h in episode.highlights %}
+        <div class="card">
+          <div class="card-media" style="background-image:url('{{ episode.art.hero }}')"></div>
+          <div class="card-body">
+            <div class="card-title">{{ h }}</div>
+            <div class="card-desc">Written for an executive skim: concise, outcome-oriented, and easily translatable into TV segments.</div>
+            <a href="/tv-pitch" data-focus="1">TV Pitch Context</a>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+
+      <div class="footer"><a href="/shows/{{ show.slug }}" data-focus="1">Back</a></div>
+    </div>
+  </section>
+
+  <script src="/static/js/tv.js"></script>
+</body>
+</html>

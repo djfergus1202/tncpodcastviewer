@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ brand.name }} — TV Pitch Hub</title>
+  <meta name="description" content="{{ brand.tagline }}" />
+  <link rel="stylesheet" href="/static/css/tv.css" />
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <img src="{{ assets.logo_square }}" alt="Logo"/>
+        <div>
+          <div class="name">{{ brand.name }}</div>
+          <div class="tag">{{ brand.tagline }}</div>
+        </div>
+      </div>
+      <div class="nav">
+        <a href="/" data-focus="1" data-initial-focus="1">Home</a>
+        <a href="/tv-pitch" data-focus="1">TV Pitch</a>
+        <a href="/press-kit" data-focus="1">Press Kit</a>
+      </div>
+      <a class="cta" href="{{ brand.primary_cta_url }}" data-focus="1">{{ brand.primary_cta_label }} <small>Apple</small></a>
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="hero-bg" data-hero style="background-image:url('{{ featured_slide.hero }}')"></div>
+    <div class="container hero-inner">
+      <div>
+        <div class="kicker">TV-READY PODCAST SERIES</div>
+        <div class="h1" data-hero-title>{{ featured_slide.title }}</div>
+        <div class="lede" data-hero-lede>{{ featured_slide.lede }}</div>
+
+        <div class="pills">
+          <div class="pill" data-hero-meta>{{ featured_slide.meta }}</div>
+          <div class="pill">High-resolution assets included</div>
+          <div class="pill">10-foot UI navigation</div>
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn primary" href="{{ featured_slide.primary }}" data-focus="1" data-hero-primary>Open Episode</a>
+          <a class="btn" href="/tv-pitch" data-focus="1" data-hero-secondary>View TV Pitch</a>
+          <button class="btn" type="button" data-focus="1" data-carousel-next="1">Cycle Highlights (C)</button>
+        </div>
+
+        {% for s in slides %}
+          <div data-slide
+               data-hero="{{ s.hero }}"
+               data-title="{{ s.title }}"
+               data-lede="{{ s.lede }}"
+               data-meta="{{ s.meta }}"
+               data-primary="{{ s.primary }}"
+               data-secondary="{{ s.secondary }}"
+               style="display:none"></div>
+        {% endfor %}
+      </div>
+
+      <div class="panel">
+        <div class="poster" style="background-image:url('{{ featured_slide.poster }}')"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Featured Shows</h2>
+      <div class="row">
+        {% for show in shows %}
+        <div class="card">
+          <div class="card-media" style="background-image:url('{{ show.hero_image }}')"></div>
+          <div class="card-body">
+            <div class="card-title">{{ show.title }}</div>
+            <div class="card-meta">{{ show.format.episodes }} • {{ show.format.style }}</div>
+            <div class="card-desc">{{ show.logline }}</div>
+            <a href="/shows/{{ show.slug }}" data-focus="1">Open Show Page</a>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+
+      <div class="grid2">
+        <div class="box">
+          <h3>What TV Buyers Get</h3>
+          <ul>
+            <li>Episode library with guest roster and key topics</li>
+            <li>TV pitch one-pager and press kit pages</li>
+            <li>High-resolution art ready for 4K displays</li>
+            <li>Apple Podcasts-first CTAs for measurable traction</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>How to Use</h3>
+          <ul>
+            <li>Host live for meetings and screenings</li>
+            <li>Or generate a static ZIP of HTML pages for offline sharing</li>
+            <li>Edit <code>data/show.json</code> and redeploy</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer">
+        Contact: {{ brand.contact_email }} • {{ brand.website }}
+      </div>
+    </div>
+  </section>
+
+  <script src="/static/js/tv.js"></script>
+</body>
+</html>

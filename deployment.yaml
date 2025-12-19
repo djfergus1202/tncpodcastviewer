@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: podcast-tv-pitch
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: podcast-tv-pitch
+  template:
+    metadata:
+      labels:
+        app: podcast-tv-pitch
+    spec:
+      containers:
+        - name: app
+          image: YOUR_REGISTRY/podcast-tv-pitch:latest
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 3
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 20

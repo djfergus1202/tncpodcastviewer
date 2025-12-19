@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TV Pitch — {{ brand.name }}</title>
+  <meta name="description" content="TV-ready pitch one-pager: series concept, format, audience, differentiators, and why now." />
+  <link rel="stylesheet" href="/static/css/tv.css" />
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <img src="{{ assets.logo_square }}" alt="Logo"/>
+        <div>
+          <div class="name">{{ brand.name }}</div>
+          <div class="tag">{{ brand.tagline }}</div>
+        </div>
+      </div>
+      <div class="nav">
+        <a href="/" data-focus="1" data-initial-focus="1">Home</a>
+        <a href="/tv-pitch" data-focus="1">TV Pitch</a>
+        <a href="/press-kit" data-focus="1">Press Kit</a>
+      </div>
+      <a class="cta" href="{{ brand.primary_cta_url }}" data-focus="1">{{ brand.primary_cta_label }} <small>Apple</small></a>
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="hero-bg" style="background-image:url('{{ assets.hero_4k }}')"></div>
+    <div class="container hero-inner">
+      <div>
+        <div class="kicker">TV PITCH ONE-PAGER</div>
+        <div class="h1">A TV-ready science series built from podcast excellence</div>
+        <div class="lede">
+          {{ brand.name }} translates high-authority interviews into a premium, episodic format that TV buyers can program:
+          visually-driven story arcs, guest-led credibility, and actionable takeaways.
+        </div>
+        <div class="hero-actions">
+          <a class="btn primary" href="{{ brand.primary_cta_url }}" data-focus="1">Proof of Traction (Apple)</a>
+          <a class="btn" href="/press-kit" data-focus="1">Press Kit</a>
+        </div>
+      </div>
+      <div class="panel"><div class="poster" style="background-image:url('{{ assets.poster }}')"></div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      {% for show in shows %}
+      <h2>{{ show.title }} — Series Pitch</h2>
+
+      <div class="grid2">
+        <div class="box">
+          <h3>Concept</h3>
+          <ul>
+            <li>{{ show.logline }}</li>
+            <li><strong>Format:</strong> {{ show.format.episodes }}; {{ show.format.style }}</li>
+            <li><strong>Cadence:</strong> {{ show.format.release_cadence }}</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Why Now</h3>
+          <ul>{% for w in show.why_now %}<li>{{ w }}</li>{% endfor %}</ul>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="box">
+          <h3>Audience</h3>
+          <ul>{% for a in show.audience %}<li>{{ a }}</li>{% endfor %}</ul>
+        </div>
+        <div class="box">
+          <h3>Differentiators</h3>
+          <ul>{% for v in show.value_props %}<li>{{ v }}</li>{% endfor %}</ul>
+        </div>
+      </div>
+
+      <div class="footer">For partnerships: {{ brand.contact_email }}</div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <script src="/static/js/tv.js"></script>
+</body>
+</html>

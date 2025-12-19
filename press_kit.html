@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Press Kit — {{ brand.name }}</title>
+  <meta name="description" content="Press kit: logos, high-resolution art, series description, and contact." />
+  <link rel="stylesheet" href="/static/css/tv.css" />
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <img src="{{ assets.logo_square }}" alt="Logo"/>
+        <div>
+          <div class="name">{{ brand.name }}</div>
+          <div class="tag">{{ brand.tagline }}</div>
+        </div>
+      </div>
+      <div class="nav">
+        <a href="/" data-focus="1" data-initial-focus="1">Home</a>
+        <a href="/tv-pitch" data-focus="1">TV Pitch</a>
+        <a href="/press-kit" data-focus="1">Press Kit</a>
+      </div>
+      <a class="cta" href="{{ brand.primary_cta_url }}" data-focus="1">{{ brand.primary_cta_label }} <small>Apple</small></a>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <h2>Press Kit</h2>
+      <div class="grid2">
+        <div class="box">
+          <h3>Boilerplate</h3>
+          <ul>
+            <li><strong>{{ brand.name }}</strong>: {{ brand.tagline }}</li>
+            <li>Primary listening link: Apple Podcasts</li>
+            <li>Contact: {{ brand.contact_email }}</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Assets (High-Resolution)</h3>
+          <ul>
+            <li><a href="{{ assets.hero_4k }}" data-focus="1">Hero Background (4K)</a></li>
+            <li><a href="{{ assets.poster }}" data-focus="1">Poster (2048×2732)</a></li>
+            <li><a href="/static/assets/poster_2048x2732_layered_P3_16bit.psd" data-focus="1">Layered Poster PSD (Display P3, 16-bit)</a></li>
+            <li><a href="{{ assets.logo_square }}" data-focus="1">Logo (1024×1024)</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <h2>Series Library</h2>
+      <div class="row">
+        {% for show in shows %}
+        <div class="card">
+          <div class="card-media" style="background-image:url('{{ show.hero_image }}')"></div>
+          <div class="card-body">
+            <div class="card-title">{{ show.title }}</div>
+            <div class="card-desc">{{ show.logline }}</div>
+            <a href="/shows/{{ show.slug }}" data-focus="1">Open Show Page</a>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+
+      <div class="footer">© {{ year }} {{ brand.name }} • {{ brand.website }}</div>
+    </div>
+  </section>
+
+  <script src="/static/js/tv.js"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+{
+  "brand": {
+    "name": "Where Great Minds Meet",
+    "tagline": "A TV-ready science and innovation series built from podcast excellence.",
+    "contact_email": "contact@example.com",
+    "website": "https://example.com",
+    "apple_show_url": "https://podcasts.apple.com/...",
+    "primary_cta_label": "Open on Apple Podcasts",
+    "primary_cta_url": "https://podcasts.apple.com/..."
+  },
+  "shows": [
+    {
+      "slug": "drug-design-career-masterclass",
+      "title": "Blueprints for Drug Makers",
+      "logline": "A cross-disciplinary masterclass connecting drug design, bioisosteres, process R&D, and translation\u2014built for viewers who want real-world impact.",
+      "hero_image": "/static/assets/hero_4k.jpg",
+      "poster_image": "/static/assets/poster_2048x2732.jpg",
+      "trailer_mp4": "",
+      "format": {
+        "episodes": "30\u201360 minutes",
+        "release_cadence": "Weekly / Special Series Drops",
+        "style": "Interview + editorial framing + practical takeaways"
+      },
+      "why_now": [
+        "Workforce demand for cross-functional scientists continues to rise.",
+        "Students and early-career professionals are actively choosing training paths and specializations."
+      ],
+      "audience": [
+        "Pharmacy and graduate trainees",
+        "Medicinal/process chemists",
+        "Bioengineers and translational scientists",
+        "Science-curious viewers who enjoy high-signal career content"
+      ],
+      "value_props": [
+        "End-to-end drug creation perspective (design \u2192 developability \u2192 scale-up \u2192 translation).",
+        "Actionable skill maps and decision frameworks (not generic motivation).",
+        "High-authority guests and credible institutions."
+      ],
+      "episodes": [
+        {
+          "slug": "pioneers-pipeline-careers",
+          "title": "Pioneers Across the Drug Pipeline: Skills That Create Medicines at Scale",
+          "runtime": "56:18",
+          "publish_date": "2025-12-19",
+          "summary": "A curated, high-signal map of careers across pharmacology, medicinal chemistry, bioisosteres, process R&D, and bioengineering\u2014what to master and how to choose your lane.",
+          "apple_url": "https://podcasts.apple.com/...",
+          "guests": [
+            {
+              "name": "Dr. Louis-Charles Campeau",
+              "role": "Associate Vice President, Head of Small Molecule Process R&D, Merck"
+            },
+            {
+              "name": "Dr. Robert Langer, Sc.D.",
+              "role": "MIT Institute Professor; Co-Founder of Moderna"
+            },
+            {
+              "name": "Dr. Kevin Brown",
+              "role": "James F. Jackson Professor of Chemistry, Indiana University Bloomington"
+            },
+            {
+              "name": "Dr. L. Jungheim",
+              "role": "Pioneer in pharmacology and drug design"
+            }
+          ],
+          "key_topics": [
+            "What differentiates high-impact scientists across disciplines",
+            "Bioisosteres and property-driven decisions in modern drug design",
+            "How process R&D converts discovery into manufacturable medicine",
+            "Translation and scale as a career lens"
+          ],
+          "highlights": [
+            "A clear competency map for trainees (what to learn next)",
+            "How to speak across disciplines with credibility",
+            "A practical roadmap for building a portfolio that signals readiness"
+          ],
+          "art": {
+            "hero": "/static/assets/hero_1080p.jpg",
+            "poster": "/static/assets/poster_2048x2732.jpg"
+          }
+        }
+      ]
+    }
+  ]
+}
